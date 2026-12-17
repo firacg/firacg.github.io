@@ -54,3 +54,13 @@ h1{font-size:clamp(1.75rem,4.9vw,3.5rem);line-height:1.13;letter-spacing:-.055em
  .project-info{position:static;width:100%}
  .project-media{width:100%}
 }
+
+/* Project-to-project navigation, separate from the image thumbnails. */
+.project-pager{display:flex;align-items:center;justify-content:center;gap:.7rem}
+.project-pager.pager-top{margin:1rem auto 0}
+.pager-top + main{margin-top:clamp(1.4rem,3vw,2.8rem)}
+.project-pager.pager-bottom{margin:1.5rem 0}
+.project-pager a,.project-pager-empty{width:44px;height:44px}
+.project-pager a{display:grid;place-items:center;border:1px solid var(--edge);border-radius:6px;background:#171719;color:var(--text);font-size:1.2rem;text-decoration:none}
+.project-pager a:hover{border-color:var(--accent);color:var(--accent)}
+.project-pager-count{font-size:.82rem;color:var(--sub);font-variant-numeric:tabular-nums;min-width:3.6rem;text-align:center}
