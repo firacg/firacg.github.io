@@ -3261,7 +3261,7 @@ main > footer {
 .portfolio-project-label{position:absolute;inset:auto 0 0;display:grid;gap:2px;padding:1.25rem .65rem .55rem;background:linear-gradient(transparent,rgba(0,0,0,.92));font-size:.78rem;line-height:1.2;opacity:0;transition:opacity .2s}
 .portfolio-project-label small{font-size:.61rem;color:#e3dfdc}
 .portfolio-project-card:is(:hover,:focus-visible) .portfolio-project-label{opacity:1}
-.portfolio-project-count{position:absolute;top:6px;right:6px;padding:2px 6px;border-radius:4px;background:#111c;font-size:.68rem;color:white}
+.portfolio-project-count{position:absolute;bottom:6px;right:6px;padding:1px 4px;border-radius:3px;background:#0004;color:#ffffffe0;opacity:.65;font-size:.62rem;line-height:1.25;z-index:1}
 @media(max-width:1080px){.portfolio-project-grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
 @media(max-width:800px){.portfolio-project-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:560px){.portfolio-project-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.portfolio-project-label{font-size:.67rem;padding:.8rem .35rem .35rem}}
