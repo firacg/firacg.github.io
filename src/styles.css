@@ -3251,3 +3251,20 @@ main > footer {
 @media (prefers-reduced-motion: reduce) {
   .cv-header nav a, .cv-footer a { transition: none; }
 }
+
+/* Compact project gallery. Native anchors preserve middle-click and Ctrl/Cmd-click. */
+.portfolio-project-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.portfolio-project-card{position:relative;display:block;aspect-ratio:1;overflow:hidden;border-radius:4px;background:#202024;color:#fff;isolation:isolate;text-decoration:none}
+.portfolio-project-card:focus-visible{outline:2px solid #ff5179;outline-offset:2px;z-index:2}
+.portfolio-project-card>img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .22s ease}
+.portfolio-project-card:is(:hover,:focus-visible)>img{transform:scale(1.05)}
+.portfolio-project-label{position:absolute;inset:auto 0 0;display:grid;gap:2px;padding:1.25rem .65rem .55rem;background:linear-gradient(transparent,rgba(0,0,0,.92));font-size:.78rem;line-height:1.2;opacity:0;transition:opacity .2s}
+.portfolio-project-label small{font-size:.61rem;color:#e3dfdc}
+.portfolio-project-card:is(:hover,:focus-visible) .portfolio-project-label{opacity:1}
+.portfolio-project-count{position:absolute;top:6px;right:6px;padding:2px 6px;border-radius:4px;background:#111c;font-size:.68rem;color:white}
+@media(max-width:1080px){.portfolio-project-grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(max-width:800px){.portfolio-project-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:560px){.portfolio-project-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.portfolio-project-label{font-size:.67rem;padding:.8rem .35rem .35rem}}
+@media(max-width:360px){.portfolio-project-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(hover:none){.portfolio-project-label{opacity:1}}
+@media(prefers-reduced-motion:reduce){.portfolio-project-card>img,.portfolio-project-label{transition:none}}

@@ -1,3 +1,4 @@
+import portfolioProjects from "../data/project-gallery.json";
 import { Fragment, useEffect, useRef, useState } from "react";
 import {
   ArrowDownRight,
@@ -55,69 +56,6 @@ const heroSocials = [
   { label: "ArtStation", href: social.artstation, icon: Palette },
   { label: "Instagram", href: social.instagram, icon: Instagram },
   { label: "LinkedIn", href: social.linkedin, icon: Linkedin },
-];
-
-const socialPosts = [
-  {
-    title: "Throne: Kingdom at War",
-    src: "/portfolio/artstation/01.webp",
-    full: "/portfolio/plarium/01.webp",
-  },
-  {
-    title: "Throne: Kingdom at War",
-    src: "/portfolio/artstation/02.webp",
-    full: "/portfolio/plarium/02.webp",
-  },
-  {
-    title: "Throne: Kingdom at War",
-    src: "/portfolio/artstation/03.webp",
-    full: "/portfolio/plarium/03.webp",
-  },
-  {
-    title: "Throne: Kingdom at War",
-    src: "/portfolio/artstation/04.webp",
-    full: "/portfolio/plarium/04.webp",
-  },
-  {
-    title: "Ingame Illustrations — Throne: Kingdom at War",
-    src: "/portfolio/artstation/05.webp",
-    full: "/portfolio/plarium/05.webp",
-  },
-  {
-    title: "Throne: Kingdom at War",
-    src: "/portfolio/artstation/06.webp",
-    full: "/portfolio/plarium/06.webp",
-  },
-  {
-    title: "Throne: Kingdom at War",
-    src: "/portfolio/artstation/07.webp",
-    full: "/portfolio/plarium/07.webp",
-  },
-  {
-    title: "Vikings: War of Clans",
-    src: "/portfolio/artstation/08.webp",
-    full: "/portfolio/plarium/08.webp",
-  },
-  {
-    title: "Throne: Kingdom at War",
-    src: "/portfolio/artstation/09.webp",
-    full: "/portfolio/plarium/09.webp",
-  },
-  {
-    title: "Throne: Kingdom at War",
-    src: "/portfolio/artstation/10.webp",
-    full: "/portfolio/plarium/10.webp",
-  },
-  {
-    title: "Easter Illustration",
-    src: "/portfolio/artstation/11.webp",
-    full: "/portfolio/plarium/11.webp",
-  },
-  {
-    title: "Vikings: War of Clans",
-    src: "/portfolio/artstation/12.webp",
-    full: "/portfolio/plarium/12.webp",
-  },
 ];
 
 const criticalAssets = [
@@ -588,32 +526,27 @@ const PortfolioShowcase = ({
       <section className="social-wall section-pad" id="plarium">
         <Reveal className="section-intro horizontal">
           <div>
-            <p className="eyebrow">Game art / selected works</p>
-            <h2>GAMETEQ & beyond</h2>
+            <p className="eyebrow">Selected work / portfolio</p>
+            <h2>Project gallery</h2>
           </div>
           <p>
-            Select an artwork to see it at full size without leaving the portfolio.
+            Open a project to see the full artwork and supporting frames.
           </p>
         </Reveal>
-        <div className="social-grid">
-          {socialPosts.map((post) => (
+        <div className="portfolio-project-grid">
+          {portfolioProjects.map((project) => (
             <a
-              className="social-card reveal"
-              href={post.full}
-              aria-haspopup="dialog"
-              key={post.src}
-              onClick={(event) => {
-                if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-                event.preventDefault();
-                setSelectedArtwork({ src: post.full, alt: post.title, title: post.title });
-              }}
+              className="portfolio-project-card"
+              href={project.href}
+              key={project.id}
+              aria-label={project.title + " · " + project.count + (project.count === 1 ? " item" : " items")}
             >
-              <PortfolioImage src={post.src} alt={`${post.title} preview`} />
-              <div>
-                <span>View artwork</span>
-                <h3>{post.title}</h3>
-                <ArrowUpRight />
-              </div>
+              <PortfolioImage src={project.src} alt="" width={560} height={560} />
+              <span className="portfolio-project-label">
+                <small>{project.category}</small>
+                <strong>{project.title}</strong>
+              </span>
+              {project.count > 1 && <span className="portfolio-project-count" aria-hidden="true">{project.count}</span>}
             </a>
           ))}
         </div>
