@@ -37,6 +37,8 @@ const lineart = [
   ["THR_cat_knight-cover.webp", "THR_cat_knight-1.webp", "Cat knight"],
   ["VKG_daynight-cover.webp", "VKG_daynight-1.webp", "Day & night"],
   ["VKG_wolf-cover.webp", "VKG_wolf-1.webp", "The wolf"],
+  ["THR_lords_drink-cover.webp", "THR_lords_drink-1.webp", "Lord’s Summer Beverage"],
+  ["THR_witch_warlock-cover.webp", "THR_witch_warlock-1.webp", "Witch or Warlock"],
 ];
 
 const sketches = [
