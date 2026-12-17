@@ -302,5 +302,21 @@
     "src": "/portfolio/projects/eJ1g8P/cover.webp",
     "href": "/portfolio/projects/eJ1g8P/",
     "count": 6
+  },
+  {
+    "id": "lords-summer-beverage",
+    "title": "Lord’s Summer Beverage",
+    "category": "Production line art",
+    "src": "/portfolio/lineart/THR_lords_drink-cover-3f3914c613.png",
+    "href": "/portfolio/projects/lords-summer-beverage/",
+    "count": 1
+  },
+  {
+    "id": "witch-or-warlock",
+    "title": "Witch or Warlock",
+    "category": "Production line art",
+    "src": "/portfolio/lineart/THR_witch_warlock-cover-c0f1939636.png",
+    "href": "/portfolio/projects/witch-or-warlock/",
+    "count": 1
   }
 ]
