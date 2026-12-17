@@ -8,7 +8,7 @@ const navItems = [
   { name: "GAMETEQ", href: "#plarium" },
   { name: "CV", href: "/cv", page: true },
   { name: "Sketchbook", href: "#sketchbook" },
-  { name: "AI Video Creatives", href: "/ai-video/", page: true },
+  { name: "AI Video Creatives", href: "https://firacg.github.io/firacg.github.io-archive-2026/", page: true },
 ];
 
 const Navigation = ({ onContactClick }: { onContactClick: () => void }) => {

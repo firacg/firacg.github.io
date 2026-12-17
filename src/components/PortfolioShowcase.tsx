@@ -521,7 +521,7 @@ const PortfolioShowcase = ({
           ))}
         </nav>
         <nav className="hero-explore" aria-label="Explore portfolios">
-          <a className="hero-ai-link" href="/ai-video/">
+          <a className="hero-ai-link" href="https://firacg.github.io/firacg.github.io-archive-2026/">
             AI Video Creatives <ArrowUpRight />
           </a>
           <a className="scroll-cue" href="#lineart">
