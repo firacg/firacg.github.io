@@ -1498,8 +1498,10 @@ main > footer {
 }
 .lineart-track {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(1rem, 2.5vw, 2.5rem);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(0.85rem, 1.7vw, 1.5rem);
+  max-width: 66rem;
+  margin-inline: auto;
 }
 .lineart-card {
   margin: 0;
@@ -2859,7 +2861,11 @@ main > footer {
     margin-top: 1.25rem;
   }
   .lineart-track {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .lineart-caption {
+    gap: 0.4rem;
+    line-height: 1.25;
   }
   .sketchbook-intro {
     display: block;
