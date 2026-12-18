@@ -1498,7 +1498,7 @@ main > footer {
 }
 .lineart-track {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: clamp(0.85rem, 1.7vw, 1.5rem);
   max-width: 66rem;
   margin-inline: auto;
