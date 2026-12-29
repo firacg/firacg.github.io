@@ -470,6 +470,21 @@ const PortfolioShowcase = ({
         </nav>
       </section>
 
+      <section className="museum-promo" aria-labelledby="museum-promo-title">
+        <img src="/dino-discovery.webp" alt="" loading="lazy" />
+        <div>
+          <p className="eyebrow">Browser game · AI-assisted art</p>
+          <h2 id="museum-promo-title">Dino Museum</h2>
+          <p>Match tiles, uncover fossils and hatch baby dinosaurs in your own park.</p>
+          <a href="https://dino-museum-game.vercel.app/" target="_blank" rel="noopener noreferrer">
+            <svg width="16" height="18" viewBox="0 0 16 18" aria-hidden="true">
+              <path fill="currentColor" d="M1 2Q1 0 3 1L15 8Q17 9 15 10L3 17Q1 18 1 16Z" />
+            </svg>
+            Play the game
+          </a>
+        </div>
+      </section>
+
       <section className="lineart-section section-pad" id="lineart">
         <Reveal className="section-intro horizontal">
           <div>
