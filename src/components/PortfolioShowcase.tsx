@@ -302,7 +302,20 @@ const PortfolioShowcase = ({
     title: string;
   } | null>(null);
   const [motionSlide, setMotionSlide] = useState(0);
-  const [nyanchiCollapsed, setNyanchiCollapsed] = useState(false);
+  const [helperCollapsed, setHelperCollapsed] = useState(false);
+  const [promoVisible, setPromoVisible] = useState(false);
+  const [expandedOverPromo, setExpandedOverPromo] = useState(false);
+  const promoRef = useRef<HTMLElement>(null);
+  const nyanchiCollapsed = helperCollapsed || (promoVisible && !expandedOverPromo && !nyanchiOpen);
+  useEffect(() => {
+    if (!promoRef.current || !("IntersectionObserver" in window)) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      setPromoVisible(entry.isIntersecting);
+      if (!entry.isIntersecting) setExpandedOverPromo(false);
+    });
+    observer.observe(promoRef.current);
+    return () => observer.disconnect();
+  }, []);
   const [nyanchiEngaged, setNyanchiEngaged] = useState(false);
   const [contactStatus, setContactStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [contactError, setContactError] = useState("");
@@ -470,7 +483,7 @@ const PortfolioShowcase = ({
         </nav>
       </section>
 
-      <section className="museum-promo" aria-labelledby="museum-promo-title">
+      <section ref={promoRef} className="museum-promo" aria-labelledby="museum-promo-title">
         <img src="/dino-discovery.webp" alt="" loading="lazy" />
         <div>
           <p className="eyebrow">Browser game · AI-assisted art</p>
@@ -1347,7 +1360,8 @@ const PortfolioShowcase = ({
           type="button"
           disabled={nyanchiOpen}
           onClick={() => {
-            setNyanchiCollapsed((collapsed) => !collapsed);
+            setHelperCollapsed(!nyanchiCollapsed);
+            setExpandedOverPromo(promoVisible && nyanchiCollapsed);
             setNyanchiEngaged(false);
           }}
           aria-label={nyanchiCollapsed ? "Expand Nyanchi helper" : "Collapse Nyanchi helper"}
